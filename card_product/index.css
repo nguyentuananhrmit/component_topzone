@@ -1,0 +1,86 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: rgb(62, 62, 63);
+}
+
+.container {
+  width: 1200px;
+  margin: 30px auto;
+}
+
+.card_product {
+  width: 280px;
+  background: #2f2f2f;
+  border-radius: 22px;
+  padding: 50px 20px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  font-family: "Helvetica Neue", Helvetica, Arial, "SF Pro Display", sans-serif;
+  display: block;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.card_product:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 16px 28px rgba(0, 0, 0, 0.28),
+    -8px 8px 18px -10px rgba(255, 255, 255, 0.45);
+}
+
+.product_image {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.product_image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 20px;
+}
+
+.product_name {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 400;
+  font-family: "Helvetica Neue", Helvetica, Arial, "SF Pro Display", sans-serif;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.new-price {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, "SF Pro Display", sans-serif;
+}
+
+.old-price {
+  color: #d7d7d7;
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+.discount {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 400;
+}

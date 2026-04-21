@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topzone nav</title>
+    <link rel="stylesheet" href="./nav.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <div class="left_nav">
+                <a href="#">
+                    MIT
+                    <span class="z">Z</span>
+                    <span class="o">O</span>
+                    <span class="n">N</span>
+                    <span class="e">E</span>
+                </a>
+
+                <div class="col"></div>
+
+                <div class="icon_nav">
+                    <i class="fa-brands fa-apple"></i>
+                    <p>Premium <br /> Reseller</p>
+                </div>
+            </div>
+
+            <div class="center_nav animate__animated"" id="mobileMenu">
+                <ul>
+                    <li><a href="#">iPhone</a></li>
+                    <li><a href="#">Mac</a></li>
+                    <li><a href="#">iPad</a></li>
+                    <li><a href="#">Watch</a></li>
+                    <li><a href="#">Headphones</a></li>
+                    <li><a href="#">Accessories</a></li>
+                    <li><a href="#">News</a></li>
+                </ul>
+            </div>
+
+            <div class="right_nav">
+                <button class="search_btn" id="openSearch">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+                <a href="#"><i class="fa-solid fa-bag-shopping"></i></a>
+                <button class="menu_toggle" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+    <div class="search_overlay" id="searchOverlay">
+    <div class="search_box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search for products">
+        <button class="close_search" id="closeSearch">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+</div>
+
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    const openSearch = document.getElementById("openSearch");
+    const closeSearch = document.getElementById("closeSearch");
+    const searchOverlay = document.getElementById("searchOverlay");
+
+    menuBtn.addEventListener("click", function () {
+        mobileMenu.classList.toggle("active");
+    });
+
+    openSearch.addEventListener("click", function () {
+        searchOverlay.classList.add("active");
+        mobileMenu.classList.add("hide");
+        mobileMenu.classList.remove("animate__zoomIn");
+    });
+
+    closeSearch.addEventListener("click", function () {
+        searchOverlay.classList.remove("active");
+        mobileMenu.classList.remove("hide");
+
+        mobileMenu.classList.remove("animate__zoomIn");
+        void mobileMenu.offsetWidth;
+        mobileMenu.classList.add("animate__zoomIn");
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+  
+</body>
+
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>flash sale</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+    <div class="flashsale-header">
+  <div class="flashsale-left">
+    <img src="https://cdnv2.tgdd.vn/webmwg/2024/tz/images/icon-fs.png" alt="Flash Sale">
+  </div>
+
+  <div class="flashsale-center">
+    <p class="countdown-label">KẾT THÚC TRONG</p>
+
+    <div class="countdown-boxes">
+      <span class="time-box" id="hours">00</span>
+      <span class="time-separator">:</span>
+      <span class="time-box" id="minutes">00</span>
+      <span class="time-separator">:</span>
+      <span class="time-box" id="seconds">00</span>
+    </div>
+  </div>
+
+  <div class="flashsale-right">
+    <a href="#" class="time-tab active">
+      <span class="tab-label">Đang diễn ra</span>
+      <strong class="tab-time">08:00 - 23:59</strong>
+    </a>
+
+    <a href="#" class="time-tab">
+      <span class="tab-label">Ngày mai</span>
+      <strong class="tab-time">09:00 - 23:59</strong>
+    </a>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+<script>
+  function pad(number) {
+    return String(number).padStart(2, "0");
+  }
+
+  function updateCountdown() {
+    const now = new Date();
+    const target = new Date();
+
+    if (now.getHours() < 8) {
+      target.setHours(8, 0, 0, 0);
+    } else if (now.getHours() < 24) {
+      target.setHours(23, 59, 59, 999);
+    } else {
+      target.setDate(target.getDate() + 1);
+      target.setHours(8, 0, 0, 0);
+    }
+
+    const diff = target - now;
+
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById("hours").textContent = pad(hours);
+    document.getElementById("minutes").textContent = pad(minutes);
+    document.getElementById("seconds").textContent = pad(seconds);
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hero carousel</title>
+    <link rel="stylesheet" href="./hero_carousel.css">
+</head>
+<body>
+  <div class="hero">
+  <div class="hero_slider">
+    <div class="slide active">
+      <img src="https://cdnv2.tgdd.vn/mwg-static/topzone/Banner/84/63/846311e3507964af770735496ceadc08.png" alt="Banner 1">
+    </div>
+
+    <div class="slide">
+      <img src="https://cdnv2.tgdd.vn/mwg-static/topzone/Banner/f9/b7/f9b7a091cd1f477eac52511fab034b34.png" alt="Banner 2">
+    </div>
+
+    <div class="slide">
+      <img src="https://cdnv2.tgdd.vn/mwg-static/topzone/Banner/53/d4/53d45706cddd502218a890088f85c079.png" alt="Banner 3">
+    </div>
+
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+
+    <div class="dots">
+      <span class="dot active"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </div>
+</div>
+
+
+
+
+<script>
+  const slides = document.querySelectorAll(".slide");
+  const dots = document.querySelectorAll(".dot");
+  const prevBtn = document.querySelector(".prev");
+  const nextBtn = document.querySelector(".next");
+
+  let currentIndex = 0;
+
+  function showSlide(index) {
+    slides.forEach((slide) => slide.classList.remove("active"));
+    dots.forEach((dot) => dot.classList.remove("active"));
+
+    slides[index].classList.add("active");
+    dots[index].classList.add("active");
+  }
+
+  nextBtn.addEventListener("click", function () {
+    currentIndex++;
+    if (currentIndex >= slides.length) {
+      currentIndex = 0;
+    }
+    showSlide(currentIndex);
+  });
+
+  prevBtn.addEventListener("click", function () {
+    currentIndex--;
+    if (currentIndex < 0) {
+      currentIndex = slides.length - 1;
+    }
+    showSlide(currentIndex);
+  });
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", function () {
+      currentIndex = index;
+      showSlide(currentIndex);
+    });
+  });
+
+  setInterval(function () {
+    currentIndex++;
+    if (currentIndex >= slides.length) {
+      currentIndex = 0;
+    }
+    showSlide(currentIndex);
+  }, 1000);
+</script>
+    
+</body>
+</html>

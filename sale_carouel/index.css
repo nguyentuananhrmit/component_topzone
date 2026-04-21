@@ -1,0 +1,275 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: rgb(62, 62, 63);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.flashsale_section {
+  width: 1109px;
+  margin: 40px auto;
+  background-color: #111;
+  border-radius: 22px;
+  overflow: visible;
+
+}
+
+/* header */
+.flashsale-header {
+  width: 100%;
+  background: #111;
+  border-radius: 22px 22px 0 0;
+  padding: 30px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.flashsale-left {
+  flex: 1;
+}
+
+.flashsale-left img {
+  display: block;
+  width: 320px;
+  max-width: 100%;
+}
+
+.flashsale-center {
+  min-width: 230px;
+  text-align: center;
+}
+
+.countdown-label {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.countdown-boxes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.time-box {
+  min-width: 44px;
+  height: 44px;
+  background: #000;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.time-separator {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.flashsale-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 28px;
+}
+
+.time-tab {
+  color: #ffffff;
+  text-decoration: none;
+  text-align: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 130px;
+}
+
+.tab-label {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.tab-time {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.time-tab.active::after {
+  content: "";
+  width: 50px;
+  height: 4px;
+  border-radius: 999px;
+  background: #ffffff;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -10px;
+}
+
+/* carousel */
+.product_section {
+  width: 100%;
+  margin: 0;
+  background-color: #111;
+  border-radius: 0 0 22px 22px;
+  padding: 20px;
+
+}
+
+.product_carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.carousel_window {
+  width: 1069px;
+  overflow: hidden;
+}
+
+.carousel_track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.4s ease;
+}
+
+.carousel-btn {
+  width: 54px;
+  height: 54px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+}
+
+.carousel-btn:hover {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.prev-btn {
+  left: -95px;
+}
+
+.next-btn {
+  right: -95px;
+}
+
+/* card */
+.sale-card {
+  width: 160px;
+  flex-shrink: 0;
+  background: #2f2f2f;
+  border-radius: 14px;
+  padding: 36px 10px 28px;
+  text-decoration: none;
+  display: block;
+}
+
+.sale-image {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.sale-image img {
+  width: 78%;
+  display: block;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+.sale-info {
+  text-align: center;
+}
+
+.sale-name {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin-bottom: 8px;
+  min-height: 34px;
+}
+
+.sale-price {
+  color: #ff9f1a;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.sale-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.old-price {
+  color: #9b9b9b;
+  font-size: 10px;
+  text-decoration: line-through;
+}
+
+.discount-badge {
+  background: #ff140a;
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 4px 6px;
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.stock-wrap {
+  position: relative;
+}
+
+.fire-icon {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  z-index: 2;
+}
+
+.stock-bar {
+  width: 100%;
+  height: 20px;
+  background: #f5b400;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 14px;
+}
+
+.stock-text {
+  color: #111;
+  font-size: 10px;
+  font-weight: 500;
+}
